@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plintex - Напольные плинтуса в Якутске</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+        .bg-main { background-color: #1a1a1a; }
+        .bg-accent { background-color: #ffd700; }
+        .text-accent { color: #ffd700; }
+        .border-accent { border-color: #ffd700; }
+        .btn-primary {
+            background-color: #ffd700;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background-color: #e6c300;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 215, 0, 0.2);
+        }
+        .btn-primary:disabled {
+            background-color: #555;
+            color: #999;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn-secondary {
+            background-color: #333;
+            color: #fff;
+            border: 1px solid #555;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #444;
+            border-color: #777;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            border: 1px solid #333;
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        .nav-link {
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-link:hover {
+            color: #ffd700;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #ffd700;
+            transition: all 0.3s ease-in-out;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        #cart-icon.has-items::after {
+            content: attr(data-count);
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: #ff4d4d;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        .quantity-input input {
+            -moz-appearance: textfield;
+            background: #333;
+            border: 1px solid #555;
+            text-align: center;
+        }
+        .quantity-input input::-webkit-outer-spin-button,
+        .quantity-input input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .gallery-thumbnail {
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        .gallery-thumbnail:hover, .gallery-thumbnail.active {
+            border-color: #ffd700;
+        }
+    </style>
+</head>
+<body class="bg-main">
+
+    <!-- НАВИГАЦИЯ -->
+    <header class="bg-black/50 backdrop-blur-sm sticky top-0 z-50 shadow-lg shadow-black/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-accent">PLINTEX</h1>
+            <nav class="flex items-center space-x-8">
+                <a href="#" id="home-link" class="nav-link text-lg">Главная</a>
+                <a href="#" id="catalog-link" class="nav-link text-lg">Каталог</a>
+                <div id="cart-icon" class="relative cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white hover:text-accent transition" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app" class="container mx-auto px-6 py-12">
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <section id="home-page">
+            <div class="text-center fade-in">
+                <h2 class="text-5xl md:text-7xl font-bold mb-4">Идеальное завершение вашего пола</h2>
+                <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">Современные напольные плинтуса, которые подчеркнут стиль вашего интерьера и скроют все провода.</p>
+                <button id="go-to-catalog-btn" class="btn-primary px-8 py-3 rounded-lg text-lg">Перейти в каталог</button>
+            </div>
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="bg-black/30 p-8 rounded-lg text-center fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="text-2xl font-bold text-accent mb-3">Стильный Дизайн</h3>
+                    <p class="text-gray-400">От классики до модерна. Найдите плинтус, который идеально впишется в ваш дизайн-проект.</p>
+                </div>
+                <div class="bg-black/30 p-8 rounded-lg text-center fade-in" style="animation-delay: 0.4s;">
+                    <h3 class="text-2xl font-bold text-accent mb-3">Высокое Качество</h3>
+                    <p class="text-gray-400">Используем только прочные и экологичные материалы, которые прослужат долгие годы.</p>
+                </div>
+                <div class="bg-black/30 p-8 rounded-lg text-center fade-in" style="animation-delay: 0.6s;">
+                    <h3 class="text-2xl font-bold text-accent mb-3">Простой Монтаж</h3>
+                    <p class="text-gray-400">Наши плинтуса легко устанавливаются, а скрытые крепления создают безупречный вид.</p>
+                </div>
+            </div>
+
+             <!-- AI Assistant Section on Home Page -->
+            <div id="home-ai-assistant" class="mt-24 pt-12 border-t border-gray-800 fade-in" style="animation-delay: 0.8s;">
+                <h2 class="text-4xl font-bold text-center mb-4">AI-помощник по подбору плинтуса</h2>
+                <p class="text-lg text-gray-400 text-center mb-8 max-w-3xl mx-auto">Загрузите фото вашего интерьера или опишите его, и наш ИИ-консультант подберет идеальный плинтус из нашего каталога.</p>
+                
+                <div class="max-w-3xl mx-auto bg-gray-900/50 p-8 rounded-xl shadow-lg">
+                    <div class="space-y-6">
+                        <div>
+                            <label for="home-room-description" class="block mb-2 text-sm font-medium text-gray-300">Опишите вашу комнату (стиль, цвет стен и пола):</label>
+                            <textarea id="home-room-description" rows="3" class="w-full bg-gray-900 border border-gray-600 rounded-lg p-3 focus:ring-accent focus:border-accent" placeholder="Например: 'Скандинавский стиль, белые стены, пол - ламинат светлый дуб'"></textarea>
+                        </div>
+                        
+                        <div class="text-center text-gray-400">ИЛИ</div>
+
+                        <div>
+                            <label for="design-image-upload" class="block mb-2 text-sm font-medium text-gray-300">Загрузите фото вашего интерьера:</label>
+                             <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-600 border-dashed rounded-md">
+                                <div id="image-upload-area" class="space-y-1 text-center">
+                                    <svg class="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    <div class="flex text-sm text-gray-400">
+                                        <label for="design-image-upload-input" class="relative cursor-pointer bg-gray-800 rounded-md font-medium text-accent hover:text-yellow-400 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-offset-gray-900 focus-within:ring-accent px-1">
+                                            <span>Выберите файл</span>
+                                            <input id="design-image-upload-input" name="design-image-upload" type="file" class="sr-only" accept="image/*">
+                                        </label>
+                                        <p class="pl-1">или перетащите сюда</p>
+                                    </div>
+                                    <p class="text-xs text-gray-500">PNG, JPG, GIF до 10MB</p>
+                                </div>
+                                <div id="image-preview-container" class="hidden w-full">
+                                   <img id="image-preview" src="#" alt="Превью изображения" class="max-h-48 mx-auto rounded-lg"/>
+                                   <button id="remove-image-btn" class="mt-2 text-sm text-red-500 hover:text-red-400">Удалить изображение</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button id="get-home-ai-suggestion" class="btn-primary w-full py-3 rounded-lg text-lg mt-8">✨ Получить рекомендацию</button>
+                    
+                    <div id="home-ai-response-container" class="mt-8">
+                        <!-- AI response will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА КАТАЛОГА -->
+        <section id="catalog-page" class="hidden">
+            <h2 class="text-4xl font-bold text-center mb-12 fade-in">Каталог товаров</h2>
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Карточки товаров -->
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА ТОВАРА -->
+        <section id="product-page" class="hidden">
+             <!-- Содержимое будет вставляться сюда с помощью JavaScript -->
+        </section>
+
+
+        <!-- КОРЗИНА (модальное окно) -->
+        <div id="cart-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden">
+            <div class="bg-gray-800 rounded-lg shadow-2xl w-full max-w-2xl mx-4 max-h-[80vh] flex flex-col">
+                <div class="p-6 border-b border-gray-700 flex justify-between items-center">
+                    <h3 class="text-2xl font-bold text-accent">Ваша корзина</h3>
+                    <button id="close-cart-btn" class="text-gray-400 hover:text-white text-3xl">&times;</button>
+                </div>
+                <div id="cart-items" class="p-6 overflow-y-auto flex-grow">
+                    <!-- Товары в корзине -->
+                </div>
+                <div class="p-6 border-t border-gray-700">
+                    <div class="flex justify-between items-center text-xl font-bold mb-6">
+                        <span>Итого:</span>
+                        <span id="cart-total" class="text-accent">0 ₽</span>
+                    </div>
+                    <button id="checkout-btn" class="btn-primary w-full py-3 rounded-lg text-lg">Оформить заказ в WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="bg-black mt-20 py-10 border-t border-gray-800">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <p class="text-2xl font-bold text-white mb-2">PLINTEX</p>
+            <p>Напольные плинтуса</p>
+            <p class="mt-4">г. Якутск, ул. Жорницкого 7/16</p>
+            <p>Телефон / WhatsApp: <a href="tel:+79644189500" class="hover:text-accent">+7 (964) 418-95-00</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // ===================================================================================
+        // === ИНСТРУКЦИЯ ПО РЕДАКТИРОВАНИЮ КАТАЛОГА ===
+        // ===================================================================================
+        //
+        // Теперь у каждого товара появились новые поля:
+        // - `description`: Подробное описание товара. Пишите в кавычках " ". Можно использовать \n для переноса строки.
+        // - `gallery`: Массив (список) ссылок на дополнительные фото. Ссылки должны быть в кавычках и разделены запятыми.
+        // - `length`: Длина одного плинтуса в метрах.
+        //
+        // ===================================================================================
+
+        const products = [
+            {
+                id: 1,
+                name: "Теневой плинтус (алюминий)",
+                price: 1250,
+                image: "https://placehold.co/400x400/1a1a1a/ffd700?text=Теневой",
+                description: "Элегантный и минималистичный теневой плинтус из анодированного алюминия. Создает эффект 'парящих стен', идеально подходит для современных интерьеров в стиле лофт или минимализм.\n\n- Материал: Алюминий\n- Высота: 60 мм\n- Длина: 2.5 м\n- Покрытие: Анодированное, устойчивое к царапинам",
+                length: 2.5,
+                gallery: [
+                    "https://placehold.co/600x600/1a1a1a/ffd700?text=Теневой+1",
+                    "https://placehold.co/600x600/2a2a2a/ffd700?text=Теневой+2",
+                    "https://placehold.co/600x600/3a3a3a/ffd700?text=В+интерьере"
+                ]
+            },
+            {
+                id: 2,
+                name: "Плинтус с кабель-каналом",
+                price: 480,
+                image: "https://placehold.co/400x400/1a1a1a/ffd700?text=С+кабель-каналом",
+                description: "Практичный и удобный ПВХ-плинтус с большим кабель-каналом. Позволяет скрыть все провода и кабели, обеспечивая аккуратный вид помещения.\n\n- Материал: ПВХ\n- Высота: 55 мм\n- Длина: 2.5 м\n- Особенности: Мягкие края для плотного прилегания к стене и полу.",
+                length: 2.5,
+                 gallery: [
+                    "https://placehold.co/600x600/1a1a1a/ffd700?text=Кабель-канал+1",
+                    "https://placehold.co/600x600/2a2a2a/ffd700?text=Кабель-канал+2"
+                ]
+            },
+            {
+                id: 3,
+                name: "Высокий белый плинтус (МДФ)",
+                price: 890,
+                image: "https://placehold.co/400x400/1a1a1a/ffd700?text=Высокий+белый",
+                description: "Классический высокий плинтус из МДФ под покраску. Вы можете покрасить его в цвет стен или сделать контрастным акцентом в интерьере.\n\n- Материал: МДФ\n- Высота: 100 мм\n- Длина: 2.4 м\n- Покрытие: Грунт (готов к покраске).",
+                length: 2.4,
+                 gallery: [
+                    "https://placehold.co/600x600/1a1a1a/ffd700?text=Белый+МДФ+1",
+                    "https://placehold.co/600x600/2a2a2a/ffd700?text=Белый+МДФ+2",
+                    "https://placehold.co/600x600/3a3a3a/ffd700?text=Белый+МДФ+3"
+                ]
+            },
+             {
+                id: 4,
+                name: "Гибкий плинтус (полиуретан)",
+                price: 1500,
+                image: "https://placehold.co/400x400/1a1a1a/ffd700?text=Гибкий",
+                description: "Идеальное решение для отделки радиусных стен, колонн и других криволинейных поверхностей. Легко гнется и монтируется.\n\n- Материал: Полиуретан\n- Высота: 70 мм\n- Длина: 2 м\n- Особенности: Требует специального клея для монтажа.",
+                length: 2.0,
+                 gallery: [
+                    "https://placehold.co/600x600/1a1a1a/ffd700?text=Гибкий+1"
+                ]
+            }
+        ];
+
+        // ===================================================================================
+        // === ДАЛЬШЕ ИДЕТ ЛОГИКА САЙТА, ЕЕ ЛУЧШЕ НЕ ТРОГАТЬ ===
+        // ===================================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const homePage = document.getElementById('home-page');
+            const catalogPage = document.getElementById('catalog-page');
+            const productPage = document.getElementById('product-page');
+            const productList = document.getElementById('product-list');
+            
+            const homeLink = document.getElementById('home-link');
+            const catalogLink = document.getElementById('catalog-link');
+            const goToCatalogBtn = document.getElementById('go-to-catalog-btn');
+
+            const cartIcon = document.getElementById('cart-icon');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartBtn = document.getElementById('close-cart-btn');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            // AI Assistant Elements
+            const imageUploadInput = document.getElementById('design-image-upload-input');
+            const imagePreview = document.getElementById('image-preview');
+            const imagePreviewContainer = document.getElementById('image-preview-container');
+            const imageUploadArea = document.getElementById('image-upload-area');
+            const removeImageBtn = document.getElementById('remove-image-btn');
+            const getHomeAISuggestionBtn = document.getElementById('get-home-ai-suggestion');
+            const homeAIResponseContainer = document.getElementById('home-ai-response-container');
+            let uploadedImageData = null;
+
+            let cart = [];
+
+            // Навигация
+            function showPage(page) {
+                homePage.classList.add('hidden');
+                catalogPage.classList.add('hidden');
+                productPage.classList.add('hidden');
+                page.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+
+            homeLink.addEventListener('click', (e) => { e.preventDefault(); showPage(homePage); });
+            catalogLink.addEventListener('click', (e) => { e.preventDefault(); showPage(catalogPage); });
+            goToCatalogBtn.addEventListener('click', () => showPage(catalogPage));
+
+            // Рендер продуктов в каталоге
+            function renderProducts() {
+                productList.innerHTML = '';
+                products.forEach(product => {
+                    const productEl = document.createElement('div');
+                    productEl.className = 'product-card bg-gray-900 rounded-lg shadow-md flex flex-col';
+                    productEl.dataset.id = product.id;
+                    productEl.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-64 object-cover rounded-t-lg pointer-events-none">
+                        <div class="p-6 flex flex-col flex-grow pointer-events-none">
+                            <h3 class="text-xl font-semibold mb-2 flex-grow">${product.name}</h3>
+                            <div class="flex justify-between items-center mt-4">
+                                <p class="text-2xl font-bold text-accent">${product.price} ₽</p>
+                                <button data-id="${product.id}" class="add-to-cart-btn btn-primary px-4 py-2 rounded-lg pointer-events-auto">В корзину</button>
+                            </div>
+                        </div>
+                    `;
+                    productList.appendChild(productEl);
+                });
+            }
+
+            // Показ страницы товара
+            function showProductPage(productId) {
+                const product = products.find(p => p.id === productId);
+                if (!product) return;
+                
+                let thumbnailsHTML = '';
+                if(product.gallery && product.gallery.length > 0) {
+                    thumbnailsHTML = product.gallery.map((img, index) => `
+                        <img src="${img}" alt="thumbnail ${index+1}" class="gallery-thumbnail w-20 h-20 object-cover rounded-md ${index === 0 ? 'active' : ''}" data-src="${img}">
+                    `).join('');
+                }
+
+                productPage.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div>
+                            <img id="main-product-image" src="${product.gallery[0] || product.image}" alt="${product.name}" class="w-full rounded-lg shadow-lg mb-4">
+                            <div id="product-thumbnails" class="flex space-x-4">
+                                ${thumbnailsHTML}
+                            </div>
+                        </div>
+                        <div>
+                            <button id="back-to-catalog" class="text-accent mb-6">&larr; Назад в каталог</button>
+                            <h2 class="text-4xl font-bold mb-4">${product.name}</h2>
+                            <p class="text-gray-300 whitespace-pre-line mb-6">${product.description}</p>
+                            <p class="text-4xl font-bold text-accent mb-8">${product.price} ₽</p>
+                            <div class="flex items-center space-x-4">
+                                <div class="quantity-input flex items-center">
+                                    <button id="decrease-quantity" class="px-4 py-2 bg-gray-700 rounded-l-md">-</button>
+                                    <input id="product-quantity" type="number" value="1" min="1" class="w-16 py-2 rounded-none">
+                                    <button id="increase-quantity" class="px-4 py-2 bg-gray-700 rounded-r-md">+</button>
+                                </div>
+                                <button id="add-from-detail" data-id="${product.id}" class="btn-primary flex-grow py-3 rounded-lg text-lg">Добавить в корзину</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                showPage(productPage);
+
+                // Event listeners for the new page
+                document.getElementById('back-to-catalog').addEventListener('click', () => showPage(catalogPage));
+                
+                const quantityInput = document.getElementById('product-quantity');
+                document.getElementById('decrease-quantity').addEventListener('click', () => {
+                    if (quantityInput.value > 1) quantityInput.value--;
+                });
+                document.getElementById('increase-quantity').addEventListener('click', () => {
+                    quantityInput.value++;
+                });
+
+                document.getElementById('add-from-detail').addEventListener('click', (e) => {
+                    const id = parseInt(e.target.dataset.id);
+                    const quantity = parseInt(quantityInput.value);
+                    addToCart(id, quantity);
+                });
+
+                const mainImage = document.getElementById('main-product-image');
+                const thumbnails = document.getElementById('product-thumbnails');
+                if (thumbnails) {
+                    thumbnails.addEventListener('click', e => {
+                        if(e.target.classList.contains('gallery-thumbnail')) {
+                            mainImage.src = e.target.dataset.src;
+                            thumbnails.querySelectorAll('.gallery-thumbnail').forEach(el => el.classList.remove('active'));
+                            e.target.classList.add('active');
+                        }
+                    });
+                }
+            }
+
+            // Клики в каталоге
+            productList.addEventListener('click', (e) => {
+                const card = e.target.closest('.product-card');
+                if (!card) return;
+
+                if (e.target.closest('.add-to-cart-btn')) {
+                    const productId = parseInt(e.target.dataset.id);
+                    addToCart(productId);
+                } else {
+                    const productId = parseInt(card.dataset.id);
+                    showProductPage(productId);
+                }
+            });
+
+            // Home Page AI Assistant Logic
+            function fileToBase64(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onload = () => resolve(reader.result.split(',')[1]);
+                    reader.onerror = error => reject(error);
+                });
+            }
+
+            imageUploadInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    uploadedImageData = {
+                        file: file,
+                        mimeType: file.type
+                    };
+                    imagePreview.src = URL.createObjectURL(file);
+                    imageUploadArea.classList.add('hidden');
+                    imagePreviewContainer.classList.remove('hidden');
+                }
+            });
+            
+            removeImageBtn.addEventListener('click', () => {
+                uploadedImageData = null;
+                imageUploadInput.value = ''; // Reset file input
+                imageUploadArea.classList.remove('hidden');
+                imagePreviewContainer.classList.add('hidden');
+            });
+
+            getHomeAISuggestionBtn.addEventListener('click', async () => {
+                const roomDescription = document.getElementById('home-room-description').value;
+                if (!roomDescription.trim() && !uploadedImageData) {
+                    homeAIResponseContainer.innerHTML = `<p class="text-red-400 text-center">Пожалуйста, опишите комнату или загрузите фото.</p>`;
+                    return;
+                }
+
+                homeAIResponseContainer.innerHTML = `
+                    <div class="flex items-center justify-center bg-black/30 p-6 rounded-lg">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span>Анализируем... Подбираем лучшие варианты...</span>
+                    </div>`;
+                getHomeAISuggestionBtn.disabled = true;
+
+                try {
+                    // В реальном приложении здесь был бы запрос к AI API
+                    // Для демонстрации мы сэмулируем ответ с небольшой задержкой
+                    
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    
+                    // Имитация ответа от AI
+                    const mockAIResponse = {
+                        recommendations: [
+                            {
+                                product_id: 1,
+                                product_name: "Теневой плинтус (алюминий)",
+                                reasoning: "Идеально подходит для современного интерьера. Минималистичный дизайн подчеркнет чистые линии вашего пространства."
+                            },
+                            {
+                                product_id: 2,
+                                product_name: "Плинтус с кабель-каналом",
+                                reasoning: "Практичное решение, которое поможет скрыть провода и сохранить эстетичный вид помещения."
+                            }
+                        ]
+                    };
+                    
+                    // Render the response
+                    homeAIResponseContainer.innerHTML = `<h3 class="text-2xl font-bold mb-4 text-center">Наши рекомендации:</h3>`;
+                    const recommendationsGrid = document.createElement('div');
+                    recommendationsGrid.className = "grid grid-cols-1 md:grid-cols-2 gap-6";
+                    
+                    mockAIResponse.recommendations.forEach(rec => {
+                        const product = products.find(p => p.id === rec.product_id);
+                        if(product) {
+                            const recEl = document.createElement('div');
+                            recEl.className = "bg-black/30 p-6 rounded-lg";
+                            recEl.innerHTML = `
+                                <img src="${product.image}" alt="${product.name}" class="w-full h-40 object-cover rounded-md mb-4">
+                                <h4 class="font-bold text-xl mb-2 text-accent">${rec.product_name}</h4>
+                                <p class="text-gray-300 mb-4 text-sm">${rec.reasoning}</p>
+                                <button data-id="${rec.product_id}" class="view-product-btn btn-secondary w-full py-2 rounded-lg">Посмотреть товар</button>
+                            `;
+                            recommendationsGrid.appendChild(recEl);
+                        }
+                    });
+                    homeAIResponseContainer.appendChild(recommendationsGrid);
+
+                } catch (error) {
+                    console.error("Error fetching AI suggestion:", error);
+                    homeAIResponseContainer.innerHTML = `<p class="text-red-400 text-center">К сожалению, произошла ошибка. Попробуйте еще раз позже.</p>`;
+                } finally {
+                    getHomeAISuggestionBtn.disabled = false;
+                }
+            });
+
+            homeAIResponseContainer.addEventListener('click', (e) => {
+                const btn = e.target.closest('.view-product-btn');
+                if (btn) {
+                    const productId = parseInt(btn.dataset.id);
+                    showProductPage(productId);
+                }
+            });
+
+            // Логика корзины
+            function addToCart(productId, quantity = 1) {
+                const product = products.find(p => p.id === productId);
+                const cartItem = cart.find(item => item.id === productId);
+
+                if (cartItem) {
+                    cartItem.quantity += quantity;
+                } else {
+                    cart.push({ ...product, quantity: quantity });
+                }
+                updateCart();
+                // Показать уведомление о добавлении в корзину
+                showCartNotification(product.name);
+            }
+
+            function showCartNotification(productName) {
+                // Создаем уведомление
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg z-50 fade-in';
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                        </svg>
+                        <span>${productName} добавлен в корзину!</span>
+                    </div>
+                `;
+                document.body.appendChild(notification);
+                
+                // Удаляем уведомление через 3 секунды
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            }
+
+            function updateCart() {
+                cartItemsContainer.innerHTML = '';
+                if (cart.length === 0) {
+                     cartItemsContainer.innerHTML = '<p class="text-gray-400 text-center">Ваша корзина пуста</p>';
+                } else {
+                    cart.forEach(item => {
+                        const itemEl = document.createElement('div');
+                        itemEl.className = 'flex justify-between items-center mb-4 pb-4 border-b border-gray-700';
+                        itemEl.innerHTML = `
+                            <div class="flex items-center">
+                                <img src="${item.image}" class="w-16 h-16 object-cover rounded-md mr-4">
+                                <div>
+                                    <h4 class="font-semibold">${item.name}</h4>
+                                    <p class="text-sm text-gray-400">${item.price} ₽ x ${item.quantity}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                               <span class="font-bold text-lg mr-4">${item.price * item.quantity} ₽</span>
+                               <button data-id="${item.id}" class="remove-from-cart-btn text-red-500 hover:text-red-400 font-bold">Удалить</button>
+                            </div>
+                        `;
+                        cartItemsContainer.appendChild(itemEl);
+                    });
+                }
+                
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                cartTotalEl.textContent = `${total} ₽`;
+
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                if (totalItems > 0) {
+                    cartIcon.classList.add('has-items');
+                    cartIcon.dataset.count = totalItems;
+                } else {
+                    cartIcon.classList.remove('has-items');
+                    cartIcon.removeAttribute('data-count');
+                }
+            }
+            
+            cartItemsContainer.addEventListener('click', e => {
+                if(e.target.classList.contains('remove-from-cart-btn')) {
+                    const productId = parseInt(e.target.dataset.id);
+                    cart = cart.filter(item => item.id !== productId);
+                    updateCart();
+                }
+            });
+
+            // Модальное окно корзины
+            cartIcon.addEventListener('click', () => cartModal.classList.remove('hidden'));
+            closeCartBtn.addEventListener('click', () => cartModal.classList.add('hidden'));
+            cartModal.addEventListener('click', (e) => {
+                if(e.target === cartModal) {
+                    cartModal.classList.add('hidden');
+                }
+            });
+
+            // Оформление заказа
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    const originalText = checkoutBtn.innerText;
+                    checkoutBtn.innerText = 'Корзина пуста!';
+                    checkoutBtn.disabled = true;
+                    setTimeout(() => {
+                        checkoutBtn.innerText = originalText;
+                        checkoutBtn.disabled = false;
+                    }, 2000);
+                    return;
+                }
+                
+                let message = "Здравствуйте! Хочу сделать заказ:\n\n";
+                cart.forEach(item => {
+                    message += `- ${item.name} (${item.quantity} шт.) - ${item.price * item.quantity} ₽\n`;
+                });
+                const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                message += `\n*Итого: ${total} ₽*`;
+
+                const phoneNumber = "79644189500";
+                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+                
+                window.open(whatsappUrl, '_blank');
+            });
+
+            // Drag and drop для загрузки изображений
+            const uploadArea = document.querySelector('.border-dashed');
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('border-accent');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('border-accent');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('border-accent');
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    uploadedImageData = {
+                        file: file,
+                        mimeType: file.type
+                    };
+                    imagePreview.src = URL.createObjectURL(file);
+                    imageUploadArea.classList.add('hidden');
+                    imagePreviewContainer.classList.remove('hidden');
+                }
+            });
+
+            // Инициализация
+            renderProducts();
+            updateCart();
+        });
+    </script>
+</body>
+</html>
